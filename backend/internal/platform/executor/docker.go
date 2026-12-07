@@ -213,6 +213,14 @@ func writeTLSFiles(container string, t *TLSFiles) (string, error) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return "", fmt.Errorf("create TLS directory: %w", err)
 	}
+	// The agent's unit runs with UMask=0077, which leaves a new directory
+	// 0700 (root's): the engine's user could not enter the mounted directory
+	// and PostgreSQL failed with "could not load server certificate file ...
+	// Permission denied". Set the mode explicitly, also fixing directories
+	// written by an earlier version.
+	if err := os.Chmod(dir, 0o755); err != nil {
+		return "", fmt.Errorf("set TLS directory mode: %w", err)
+	}
 	files := []struct {
 		name string
 		data string
