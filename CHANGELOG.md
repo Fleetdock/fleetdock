@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Servers with TLS failed to start on agents installed by the install
+  script.** The agent's unit runs with `UMask=0077`, so each server's
+  certificate directory was created `0700` and owned by root; the engine's
+  user could not enter it and PostgreSQL stopped with `could not load server
+  certificate file "/etc/fleetdock-tls/server.crt": Permission denied`. The
+  directory is now always `0755` (the key stays `0600`, owned by the engine's
+  user). Update the agents, then restart or re-provision the affected servers.
+
 ## [0.13.1] - 2026-11-18
 
 Upgrading: a security release; upgrade from any earlier version. There are no
