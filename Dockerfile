@@ -67,7 +67,7 @@ RUN LDFLAGS="-s -w -X ${VERSION_PKG}.Version=${VERSION} -X ${VERSION_PKG}.Commit
 # apk upgrade first: the base image's own packages (busybox, openssl) get
 # security fixes before the 3.24 tag is rebuilt, and apk add never upgrades
 # them; CI's image scan fails on any fixed HIGH/CRITICAL CVE.
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk upgrade --no-cache \
  && apk add --no-cache ca-certificates mariadb-client mariadb-connector-c postgresql18-client su-exec nodejs \
  && addgroup -g 1000 fleetdock \
